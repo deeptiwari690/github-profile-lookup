@@ -1,0 +1,40 @@
+.btn {
+  background-color: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1rem;
+  color: var(--clr-text);
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.3s ease-out,
+    transform 0.1s ease-out;
+}
+
+@media (any-hover: hover) {
+  .btn:hover {
+    background-color: var(--clr-surface-hov);
+  }
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--clr-outline);
+  outline-offset: 3px;
+  background-color: var(--clr-surface-hov);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn:disabled {
+  background-color: var(--clr-surface-inert);
+  color: var(--clr-text-inert);
+}

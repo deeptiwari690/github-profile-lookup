@@ -3,9 +3,122 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>GitHub Profile Lookup</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script type="module" src="src/js/main.js"></script>
+    <script type="module" src="src/ts/main.ts"></script>
   </head>
-  <body></body>
+  <body>
+    <div class="page-layout">
+      <header class="header">
+        <svg class="profile-card__stat-ico icon-lg icon-stroke" aria-hidden="true">
+          <use href="/icons.svg#icon-github"></use>
+        </svg>
+        <h1 class="header__heading">GitHub Profile Lookup</h1>
+      </header>
+      <form class="lookup-form" data-lookup-form novalidate>
+        <label for="username" class="sr-only" data-username>Username</label>
+        <div class="lookup-form__controls">
+          <input
+            class="lookup-form__input"
+            data-lookup-input
+            type="text"
+            id="username"
+            placeholder="Enter username"
+            autofocus
+            autocomplete="off"
+            required
+          />
+          <button class="btn" type="submit">Look up</button>
+        </div>
+        <p class="lookup-form__error" data-username-error role="alert"></p>
+      </form>
+      <p class="sr-only" role="alert" data-sr-status></p>
+      <div class="profile-card" data-profile-card hidden>
+        <div class="profile-card-skeleton" data-profile-card-loading hidden>
+          <div class="profile-card-skeleton__banner shimmer shimmer-muted">
+            <div class="profile-card-skeleton__avatar shimmer"></div>
+          </div>
+          <div class="profile-card-skeleton__body">
+            <div class="profile-card-skeleton__info">
+              <div class="profile-card-skeleton__title shimmer"></div>
+              <div class="profile-card-skeleton__subtitle shimmer"></div>
+            </div>
+            <div class="profile-card-skeleton__stats">
+              <div class="profile-card-skeleton__stat">
+                <div class="profile-card-skeleton__stat-inner">
+                  <div class="profile-card-skeleton__stat-value shimmer"></div>
+                  <div class="profile-card-skeleton__stat-label shimmer"></div>
+                </div>
+              </div>
+              <div class="profile-card-skeleton__stat">
+                <div class="profile-card-skeleton__stat-inner">
+                  <div class="profile-card-skeleton__stat-value shimmer"></div>
+                  <div class="profile-card-skeleton__stat-label shimmer"></div>
+                </div>
+              </div>
+              <div class="profile-card-skeleton__stat">
+                <div class="profile-card-skeleton__stat-inner">
+                  <div class="profile-card-skeleton__stat-value shimmer"></div>
+                  <div class="profile-card-skeleton__stat-label shimmer"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="profile-card-skeleton__btn shimmer"></div>
+        </div>
+        <div class="profile-card__error-outer" data-profile-card-error-outer hidden>
+          <div class="profile-card__error-inner">
+            <svg class="profile-card__error-icon icon-md icon-stroke" aria-hidden="true">
+              <use href="/icons.svg#icon-error"></use>
+            </svg>
+            <p class="profile-card__error" data-profile-card-error-visual></p>
+          </div>
+        </div>
+        <div class="profile-card__success" data-profile-card-success hidden>
+          <div class="profile-card__banner" aria-hidden="true">
+            <img class="profile-card__avatar" data-avatar width="128" height="128" />
+          </div>
+          <div class="profile-card__body">
+            <hgroup class="profile-card__info">
+              <h2 class="profile-card__title" data-title tabindex="-1"></h2>
+              <p class="profile-card__subtitle" data-subtitle></p>
+            </hgroup>
+            <ul class="profile-card__stats" role="list">
+              <li class="profile-card__stat">
+                <div class="profile-card__stat-value-group">
+                  <svg class="profile-card__stat-icon icon-md icon-fill" aria-hidden="true">
+                    <use href="/icons.svg#icon-repo"></use>
+                  </svg>
+                  <span class="profile-card__stat-value" data-repos></span>
+                </div>
+                <span class="profile-card__stat-label">Repos</span>
+              </li>
+              <li class="profile-card__stat">
+                <div class="profile-card__stat-value-group">
+                  <svg class="profile-card__stat-icon icon-md icon-fill" aria-hidden="true">
+                    <use href="/icons.svg#icon-follower"></use>
+                  </svg>
+                  <span class="profile-card__stat-value" data-followers></span>
+                </div>
+                <span class="profile-card__stat-label">Followers</span>
+              </li>
+              <li class="profile-card__stat">
+                <div class="profile-card__stat-value-group">
+                  <svg class="profile-card__stat-icon icon-md icon-fill" aria-hidden="true">
+                    <use href="/icons.svg#icon-following"></use>
+                  </svg>
+                  <span class="profile-card__stat-value" data-following></span>
+                </div>
+                <span class="profile-card__stat-label">Following</span>
+              </li>
+            </ul>
+          </div>
+          <a class="btn profile-card__link" data-profile-link rel="noopener noreferrer" target="_blank"
+            >View on GitHub</a
+          >
+        </div>
+      </div>
+      <h3>Have a look at featured profiles</h3>
+    </div>
+  </body>
 </html>

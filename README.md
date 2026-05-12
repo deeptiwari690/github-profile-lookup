@@ -1,14 +1,56 @@
-# Vite Scaf
+# GitHub Profile Lookup
 
-Vanilla HTML, CSS, and JavaScript scaffolding with Vite
+A vanilla HTML, CSS, and TypeScript tool that fetches and renders user data from the public GitHub API.
 
-## 📁 Structure
-- `public/`: Static assets (favicons, icons)
-- `src/css/`: Modular CSS (tokens, base, layouts, components, utils)
-- `src/js/`: modules and utility functions
+## What it does
 
-## 🚀 How to use
-1. Clone or use this template.
-2. Run `npm install` to grab dependencies.
-3. Run `npm run dev` to start the local server.
-4. Run `npm run build` to create a production-ready folder.
+Type a GitHub username, hit submit — the app fetches that user's profile and renders it as a card.
+
+## How it's wired
+
+```
+main.ts          — entry point: queries DOM, builds element objects, wires up handlers
+form-handler.ts  — form logic: validation, real-time feedback, submit/input listeners
+profile-loader.ts — fetch orchestration: cache check, fetch, render, error handling
+profile-card.ts  — renders fetched data into DOM elements
+github-users.ts  — fetches from api.github.com/users/:username
+validation.ts    — pure function: validates username format
+
+```
+
+## Core implementations
+
+### Three UI states
+
+- **Loading** — skeleton with shimmer
+- **Success** — Profile card with avatar, name, company, stats, and a link to GitHub
+- **Error** — Error message for network failures and bad responses
+
+### Validation pattern
+
+Validate on submit. If fails, switch to realtime validation.
+
+### Cache pattern
+
+Check cache first, serve from cache if hit, fetch and store if miss.
+
+### Accessibility
+
+- Screen reader behavior tested with NVDA
+- Announcements for success and error states from a shared `aria-live` region
+- Validation errors are announced once via `role="alert"`, and validation state is preserved with `aria-invalid`
+- `prefers-reduced-motion` respected
+
+## Tests
+
+- Unit tests: validation, fetch, render (Vitest + jsdom)
+- Integration tests: loadProfile with mocked fetch (Vitest)
+- E2E tests: full user flows across 3 browsers (Playwright)
+
+Run unit/integration: `npm test`
+Run E2E: `npm run e2e`
+
+## Setup
+
+- `npm i`
+- `npm run dev`

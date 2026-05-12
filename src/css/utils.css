@@ -16,7 +16,7 @@
 
 .icon-stroke {
   fill: none;
-  stroke: currentColor;
+  stroke: currentcolor;
   stroke-width: 2px;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -24,22 +24,25 @@
 
 .icon-fill {
   stroke: none;
-  fill: currentColor;
+  fill: currentcolor;
 }
 
 .icon-sm {
   width: 1rem;
   height: 1rem;
+  flex-shrink: 0;
 }
 
 .icon-md {
   width: 1.5rem;
   height: 1.5rem;
+  flex-shrink: 0;
 }
 
 .icon-lg {
-  width: 2rem;
-  height: 2rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
 }
 
 .link {
@@ -65,4 +68,34 @@
     text-decoration-thickness: 2px;
     text-decoration-color: var(--clr-text-links);
   }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0%;
+  }
+
+  to {
+    background-position: -200% 0%;
+  }
+}
+
+.shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--clr-skeleton) 25%,
+    var(--clr-skeleton-highlight) 50%,
+    var(--clr-skeleton) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+.shimmer-muted {
+  background-image: linear-gradient(
+    90deg,
+    var(--clr-skeleton-muted) 25%,
+    var(--clr-skeleton-highlight) 50%,
+    var(--clr-skeleton-muted) 75%
+  );
 }

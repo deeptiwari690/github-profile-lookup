@@ -55,6 +55,7 @@ button,
 textarea,
 select {
   font: inherit;
+  color: inherit;
 }
 
 @supports (appearance: base-select) {
@@ -79,9 +80,9 @@ h6 {
   overflow-wrap: break-word;
 }
 
-p {
+/* p {
   text-wrap: pretty;
-}
+} */
 
 h1,
 h2,
@@ -97,11 +98,6 @@ dialog {
   color: inherit;
 }
 
-#root,
-#__next {
-  isolation: isolate;
-}
-
 ul[role="list"],
 ol[role="list"] {
   list-style: none;
@@ -110,4 +106,8 @@ ol[role="list"] {
 ul,
 ol {
   padding: 0;
+}
+
+[hidden] {
+  display: none !important;
 }

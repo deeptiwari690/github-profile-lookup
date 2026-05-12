@@ -1,4 +1,9 @@
 @import "./tokens.css";
 @import "./base.css";
 @import "./layouts.css";
+@import "./components/btn.css";
+@import "./components/header.css";
+@import "./components/lookup-form.css";
+@import "./components/profile-card.css";
+@import "./components/profile-card-skeleton.css";
 @import "./utils.css";
