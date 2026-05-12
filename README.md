@@ -2,6 +2,8 @@
 
 A vanilla HTML, CSS, and TypeScript tool that fetches and renders user data from the public GitHub API.
 
+**Stack:** HTML · CSS · TypeScript · Vite
+
 ## What it does
 
 Type a GitHub username, hit submit — the app fetches that user's profile and renders it as a card.
@@ -40,6 +42,7 @@ Check cache first, serve from cache if hit, fetch and store if miss.
 - Announcements for success and error states from a shared `aria-live` region
 - Validation errors are announced once via `role="alert"`, and validation state is preserved with `aria-invalid`
 - `prefers-reduced-motion` respected
+- `prefers-color-scheme` dark and light mode supported
 
 ## Tests
 
