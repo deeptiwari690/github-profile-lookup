@@ -3,7 +3,7 @@
   --avatar-size: 8rem;
   --avatar-offset: 1rem;
   --avatar-translate: 20%;
-  --transition-duration: 1s;
+  --transition-duration: 0.4s;
 
   background-color: var(--clr-surface);
   border-radius: var(--radius-lg);
