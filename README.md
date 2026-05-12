@@ -47,7 +47,7 @@ Check cache first, serve from cache if hit, fetch and store if miss.
 ## Tests
 
 - Unit tests: validation, fetch, render (Vitest + jsdom)
-- Integration tests: loadProfile with mocked fetch (Vitest)
+- Integration tests: loadProfile and form handlers with mocked fetch (Vitest)
 - E2E tests: full user flows across 3 browsers (Playwright)
 
 Run unit/integration: `npm test`
