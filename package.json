@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "vitest",
     "e2e": "playwright test",
-    "deploy": "gh-pages -d dist"
+    "deploy": "npm run build && gh-pages -d dist"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

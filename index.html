@@ -4,13 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GitHub Profile Lookup</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon-light.svg" media="(prefers-color-scheme: light)" />
+
     <script type="module" src="src/ts/main.ts"></script>
   </head>
   <body>
     <div class="page-layout">
       <header class="header">
-        <svg class="profile-card__stat-ico icon-lg icon-stroke" aria-hidden="true">
+        <svg class="header__icon icon-lg icon-stroke" aria-hidden="true">
           <use href="/icons.svg#icon-github"></use>
         </svg>
         <h1 class="header__heading">GitHub Profile Lookup</h1>

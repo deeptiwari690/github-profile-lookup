@@ -11,6 +11,7 @@ export function setupFormHandlers(
   profileCardRenderElements: ProfileCardRenderElements,
 ) {
   rootElements.lookupForm.addEventListener("submit", (event) => {
+    console.log("event object", event);
     event.preventDefault();
     const username = formElements.lookupInput.value.trim();
     const error = validateGithubUsername(username);
